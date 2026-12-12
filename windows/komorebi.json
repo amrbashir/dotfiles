@@ -21,7 +21,7 @@
   ],
   "ignore_rules": [
     {
-      "id": "Bitwarden.exe",
+      "id": "ABDownloadManager.exe",
       "kind": "Exe",
       "matching_strategy": "Equals"
     },
