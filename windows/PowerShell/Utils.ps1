@@ -66,7 +66,7 @@ Function Add-EnvVar {
 
 <#
 .SYNOPSIS
-    Add an application to Windows startup by creating a registry entry in "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run".
+    Create or update an application startup entry in "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run".
 .PARAMETER Name
     The name of the startup application entry.
 .PARAMETER Path
@@ -81,7 +81,7 @@ Function Add-StartupApp {
         [string]$StartupArgs = ""
     )
     $StartupArgs = if ($StartupArgs -eq "") { "" } else { " $StartupArgs" }
-    New-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name $Name -Value "`"$Path`"$StartupArgs"
+    New-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name $Name -Value "`"$Path`"$StartupArgs" -Force
 }
 
 <#
